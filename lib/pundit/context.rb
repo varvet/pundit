@@ -55,11 +55,11 @@ module Pundit
     #
     # @param possibly_namespaced_record [Object, Array] the object we're checking permissions of
     # @param query [Symbol, String] the predicate method to check on the policy (e.g. `:show?`)
-    # @param policy_class [Class] the policy class we want to force use of
+    # @param policy_class [Class, nil] the policy class we want to force use of
     # @raise [NotAuthorizedError] if the given query method returned false
     # @return [Object] Always returns the passed object record
     # @since v2.3.2
-    def authorize(possibly_namespaced_record, query:, policy_class:)
+    def authorize(possibly_namespaced_record, query:, policy_class: nil)
       record = pundit_model(possibly_namespaced_record)
       policy = if policy_class
         policy_class.new(user, record)

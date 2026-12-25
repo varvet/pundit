@@ -9,29 +9,25 @@ RSpec.describe Pundit::Context do
   let(:article) { Article.new }
   let(:context) { described_class.new(user: user) }
 
-  def authorize(record, query:, policy_class: nil)
-    context.authorize(record, query: query, policy_class: policy_class)
-  end
-
   describe "#authorize" do
     it "returns the record when authorized" do
-      expect(authorize(post, query: :update?)).to be(post)
+      expect(context.authorize(post, query: :update?)).to be(post)
     end
 
     it "raises when not authorized" do
-      expect { authorize(Post.new, query: :update?) }.to raise_error(Pundit::NotAuthorizedError)
+      expect { context.authorize(Post.new, query: :update?) }.to raise_error(Pundit::NotAuthorizedError)
     end
 
     it "returns the record when given a namespaced record" do
-      expect(authorize([:project, comment], query: :update?)).to be(comment)
+      expect(context.authorize([:project, comment], query: :update?)).to be(comment)
     end
 
     it "uses an explicit policy class" do
-      expect(authorize(post, query: :create?, policy_class: PublicationPolicy)).to be(post)
+      expect(context.authorize(post, query: :create?, policy_class: PublicationPolicy)).to be(post)
     end
 
     it "raises when the policy cannot be found" do
-      expect { authorize(article, query: :update?) }.to raise_error(Pundit::NotDefinedError)
+      expect { context.authorize(article, query: :update?) }.to raise_error(Pundit::NotDefinedError)
     end
   end
 
